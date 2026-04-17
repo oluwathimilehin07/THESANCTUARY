@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SANCTUARY - Church</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #2d3436;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Hero Section with Background */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.85) 0%, rgba(49, 46, 129, 0.75) 100%),
+                        url('https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #fff;
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+            text-shadow: 2px 4px 8px rgba(0,0,0,0.3);
+            font-weight: 400;
+        }
+
+        .hero .tagline {
+            font-size: 1.4rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            font-style: italic;
+            font-family: 'Georgia', serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, transparent 100%);
+            transition: background 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(26, 26, 46, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            color: #fff;
+            letter-spacing: 3px;
+            font-weight: 400;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.85);
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 100px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        section:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        section img {
+            width: 450px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        section img:hover {
+            transform: scale(1.02);
+        }
+
+        section .content {
+            flex: 1;
+        }
+
+        section h2 {
+            font-size: 2.2rem;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            font-weight: 400;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #d4af37;
+        }
+
+        section p {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.9;
+        }
+
+        /* Service Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .service-card p {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #d4af37;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: #d4af37;
+            color: #1a1a2e;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-top: 30px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .cta-button:hover {
+            background: #c9a227;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero .tagline { font-size: 1.1rem; }
+            section { flex-direction: column !important; gap: 30px; }
+            section img { width: 100%; height: 250px; }
+            nav ul { gap: 20px; }
+            main { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="logo">THE SANCTUARY</div>
+        <ul>
+            <li><a href="about us.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact us.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>THE SANCTUARY</h1>
+            <p class="tagline">A Place of Worship, Community & Faith</p>
+            <a href="about us.html" class="cta-button">Learn More</a>
+        </div>
+    </div>
+
+    <main>
+        <section id="about-us">
+<img src="kristina-paparo-aWL1bd2Pc14-unsplash.jpg" alt="">
+            <div class="content">
+                <h2>Welcome Home</h2>
+                <p>
+                    Welcome to The Sanctuary, a loving community of believers dedicated to spreading the message of hope, love, and faith. Since our founding, we have been committed to creating a welcoming environment where everyone can experience the warmth of God's love. Whether you are seeking spiritual guidance, community fellowship, or a place to grow in your faith, you will find a home here among us.
+                </p>
+            </div>
+        </section>
+
+        <section id="services">
+<img src="visit us.jpg" alt="Church Choir">
+            <div class="content">
+                <h2>Our Services</h2>
+                <p>
+                    Join us for worship services that inspire and uplift. We offer Sunday morning worship, Bible study groups, youth programs, and community outreach initiatives. Our services blend traditional values with contemporary messages, creating a meaningful experience for believers of all ages.
+                </p>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">✝</div>
+                        <h3>Sunday Worship</h3>
+                        <p>Join us every Sunday at 9:00 AM and 11:00 AM for inspiring worship services.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">📖</div>
+                        <h3>Bible Study</h3>
+                        <p>Mid-week Bible study groups for spiritual growth and fellowship.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🤝</div>
+                        <h3>Community Outreach</h3>
+                        <p>Serving our local community through various charitable programs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-us">
+<img src="entrance.jpg" alt="Church Entrance">
+            <div class="content">
+                <h2>Visit Us</h2>
+                <p>
+                    We would love to welcome you to The Sanctuary. Come experience our warm community and inspiring worship. Whether it's your first time or you've been with us for years, there is always a place for you here. Reach out to learn more about our programs, volunteer opportunities, or simply to say hello.
+                </p>
+                <a href="contact us.html" class="cta-button">Get In Touch</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 The Sanctuary Church. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
